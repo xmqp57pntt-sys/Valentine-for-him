@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine? 💝</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #ff4757;
+      position: relative;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      font-size: clamp(1.2rem, 5vw, 1.6rem);
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #ff6b6b;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      margin: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff8787;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .music-btn {
+      margin-top: 15px;
+      background: #ffd6e0;
+      color: #ff4757;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 24px;
+      animation: float 15s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-10vh); }
+    }
+
+    /* Typewriter effect */
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;
+      border-right: 0.15em solid #ff4757;
+      white-space: nowrap;
+      animation: typing 2s steps(30, end), blink 0.7s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="step1">
+  <h1 class="typewriter">Hi Mr. Gill 💖</h1>
+  <p>Do you like me?</p>
+  <button onclick="nextStep()">Yes</button>
+  <button onclick="alert(I don't like you, I love you! ❤️)">No</button>
+</div>
+
+<div class="card hidden" id="step2">
+  <h1>How much do you love me? 🥰</h1>
+  <input type="range" min="0" max="100" value="0" id="range">
+  <p>This much! <span id="percent">0%</span></p>
+  <button onclick="finalStep()">Next ❤️</button>
+</div>
+
+<div class="card hidden" id="step3">
+  <h1>Will you be my Valentine, Mr. Gill? 💝</h1>
+  <button onclick="celebrate()">Yes!</button>
+  <button onclick="alert('No is not an option 😌💗')">No</button>
+</div>
+
+<div class="card hidden" id="final">
+  <h1>Yay! I’m the luckiest person 🥹💖</h1>
+  <p>Now come get your gift… 🎁🤍</p>
+  <p>🎁💖🤗💝💋❤️💕</p>
+</div>
+
+<!-- Music -->
+<audio id="music" loop autoplay>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<button onclick="toggleMusic()" class="music-btn">🎵 Play/Pause Music</button>
+
+<script>
+  // Step navigation
+  function nextStep() {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+  }
+
+  function finalStep() {
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+  }
+
+  function celebrate() {
+    document.getElementById("step3").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    launchConfetti();
+  }
+
+  // Love meter
+  const range = document.getElementById("range");
+  const percent = document.getElementById("percent");
+  range.addEventListener("input", () => {
+    percent.textContent = range.value + "%";
+  });
+
+  // Floating emojis
+  const emojis = ["❤️","💖","💝","💗","💓","🧸"];
+  setInterval(() => {
+    const span = document.createElement("span");
+    span.className = "floating";
+    span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    span.style.left = Math.random() * 100 + "vw";
+    span.style.animationDuration = (10 + Math.random() * 10) + "s";
+    document.body.appendChild(span);
+    setTimeout(() => span.remove(), 20000);
+  }, 800);
+
+  // Music control
+  const music = document.getElementById('music');
+  function toggleMusic() {
+    if(music.paused) music.play();
+    else music.pause();
+  }
+
+  // Confetti
+  function launchConfetti() {
+    for(let i=0; i<150; i++){
+      const confetti = document.createElement('div');
+      confetti.textContent = "🎉";
+      confetti.style.position = "absolute";
+      confetti.style.fontSize = Math.random() * 30 + 15 + "px";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.top = "-50px";
+      confetti.style.opacity = Math.random();
+      confetti.style.transition = "top 3s ease-out";
+      document.body.appendChild(confetti);
+      setTimeout(() => {
+        confetti.style.top = window.innerHeight + "px";
+        setTimeout(() => confetti.remove(), 3000);
+      }, 50);
+    }
+  }
+</script>
+
+</body>
+</html>
